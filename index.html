@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Presentation Preparation Game</title>
+
+<style>
+
+body{
+background:#f4f6f8;
+font-family:Arial;
+text-align:center;
+}
+
+#container{
+width:720px;
+margin:auto;
+margin-top:40px;
+}
+
+#board{
+background:#2e7d32;
+color:white;
+height:180px;
+border:6px solid #8d6e63;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:24px;
+padding:20px;
+margin-bottom:20px;
+}
+
+#characters{
+font-size:70px;
+margin-bottom:20px;
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+#bar{
+width:350px;
+height:25px;
+border:2px solid black;
+margin:auto;
+margin-bottom:20px;
+}
+
+#progress{
+height:100%;
+width:0%;
+background:#4caf50;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎤 Presentation Preparation Game</h1>
+
+<div id="bar">
+<div id="progress"></div>
+</div>
+
+<div id="container">
+
+<div id="board"></div>
+
+<div id="characters">
+🧑‍🏫 → 🧑‍🎓🧑‍🎓🧑‍🎓
+</div>
+
+<div id="choices"></div>
+
+</div>
+
+<script>
+
+let step = 0
+let score = 0
+
+const scenarios = [
+
+{
+text:"1. Before presenting, what should you do first?",
+choices:[
+{t:"Check microphone and slides",correct:true},
+{t:"Start presenting immediately",correct:false}
+]
+},
+
+{
+text:"2. You feel nervous before presenting.",
+choices:[
+{t:"Take deep breaths and relax",correct:true},
+{t:"Ignore the feeling",correct:false}
+]
+},
+
+{
+text:"3. Your slides stop working.",
+choices:[
+{t:"Explain the idea without slides",correct:true},
+{t:"Stop presenting",correct:false}
+]
+},
+
+{
+text:"4. A student asks a difficult question.",
+choices:[
+{t:"Answer calmly and discuss",correct:true},
+{t:"Avoid answering",correct:false}
+]
+},
+
+{
+text:"5. What helps you remember your presentation better?",
+choices:[
+{t:"Practice the presentation",correct:true},
+{t:"Memorize word by word",correct:false}
+]
+},
+
+{
+text:"6. How should you interact with the audience?",
+choices:[
+{t:"Maintain eye contact",correct:true},
+{t:"Look only at the slides",correct:false}
+]
+},
+
+{
+text:"7. What should you do if you make a small mistake?",
+choices:[
+{t:"Continue confidently",correct:true},
+{t:"Panic and stop",correct:false}
+]
+},
+
+{
+text:"8. What is the best mindset before presenting?",
+choices:[
+{t:"Think positively and stay confident",correct:true},
+{t:"Expect failure",correct:false}
+]
+}
+
+]
+
+function updateBar(){
+
+let percent = (score / scenarios.length) * 100
+
+document.getElementById("progress").style.width = percent + "%"
+
+}
+
+function render(){
+
+let board = document.getElementById("board")
+let choices = document.getElementById("choices")
+
+if(step >= scenarios.length){
+
+let percent = Math.round((score / scenarios.length) * 100)
+
+let message = ""
+
+if(percent >= 85){
+message = "🎉 Excellent! You are very ready to present."
+}
+else if(percent >= 60){
+message = "🙂 You are fairly ready, but more practice would help."
+}
+else{
+message = "😅 You need more preparation before presenting."
+}
+
+board.innerHTML = `
+Your readiness level: <b>${percent}%</b><br><br>
+${message}
+`
+
+choices.innerHTML=""
+
+setTimeout(restart,7000)
+
+return
+}
+
+let s = scenarios[step]
+
+board.innerHTML = s.text
+
+let html = ""
+
+s.choices.forEach((c,i)=>{
+
+html += `<button onclick="choose(${i})">${c.t}</button>`
+
+})
+
+choices.innerHTML = html
+
+}
+
+function choose(i){
+
+if(scenarios[step].choices[i].correct){
+score++
+}
+
+step++
+
+updateBar()
+render()
+
+}
+
+function restart(){
+
+step = 0
+score = 0
+
+updateBar()
+render()
+
+}
+
+updateBar()
+render()
+
+</script>
+
+</body>
+</html>
